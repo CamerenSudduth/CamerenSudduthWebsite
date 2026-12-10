@@ -134,15 +134,32 @@
 
     </div>
     <div></div>
-    <div class = "projects", id = 'projects'>
-        <h1 id = 'projectheader'>Projects</h1>
-        <div class = 'projectcontainer'>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
+    <section class="projects" id="projects" aria-labelledby="projectheader">
+        <div class="projects-heading">
+            <p class="section-kicker">A few things I’ve built</p>
+            <h1 id="projectheader">Projects</h1>
+            <p class="projects-intro">Take a look around. Select a project to see what went into it.</p>
         </div>
-    </div>
+        <div class="project-carousel" aria-label="Scrolling project carousel">
+            <div class="project-track" id="project-track"></div>
+        </div>
+        <p class="carousel-hint"><span aria-hidden="true">←</span> Moving projects · Hover or focus to pause</p>
+    </section>
+    <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+        <button class="dialog-close" id="dialog-close" type="button" aria-label="Close project details">×</button>
+        <p class="section-kicker" id="dialog-category"></p>
+        <h2 id="dialog-title"></h2>
+        <p class="dialog-description" id="dialog-description"></p>
+        <h3>Highlights</h3>
+        <ul class="dialog-highlights" id="dialog-highlights"></ul>
+        <div class="dialog-bottom">
+            <div>
+                <h3>Tools and technologies</h3>
+                <div class="dialog-tags" id="dialog-tags"></div>
+            </div>
+            <a class="dialog-repo" id="dialog-repo" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
+        </div>
+    </dialog>
     <div class = "contact" id = 'contact'>
         <div class = 'contactcontainer'>
         <div>
@@ -157,5 +174,6 @@
 
     </div>
 
+    <script src="projects.js"></script>
 </body>
 </html>

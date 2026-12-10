@@ -160,6 +160,225 @@ a:hover{
     background-color: #ffffff;
 }
 
+/* Project carousel and detail dialog */
+.projects {
+    --ink: #263d3b;
+    --muted-ink: #57716c;
+    min-height: 100vh;
+    height: auto;
+    box-sizing: border-box;
+    padding: 8rem 0 5rem;
+    overflow: hidden;
+    color: var(--ink);
+    background:
+        radial-gradient(ellipse at 15% 85%, rgba(255, 255, 255, 0.34), transparent 35%),
+        #84a98c;
+}
+
+.projects * {
+    box-sizing: border-box;
+}
+
+.projects-heading {
+    max-width: 740px;
+    margin: 0 auto 2.5rem;
+    padding: 0 1.5rem;
+    text-align: center;
+}
+
+.section-kicker {
+    margin: 0 0 0.6rem;
+    color: #52726a;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+#projectheader {
+    margin: 0;
+    color: #263d3b;
+    font-size: clamp(3rem, 7vw, 5rem);
+    line-height: 1;
+}
+
+.projects-intro {
+    margin: 1rem 0 0;
+    color: var(--muted-ink);
+    font-size: 1.05rem;
+}
+
+.project-carousel {
+    width: 100%;
+    overflow: hidden;
+    padding: 1.25rem 0 1.75rem;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.project-track {
+    display: flex;
+    width: max-content;
+    animation: project-drift 42s linear infinite;
+}
+
+.project-set { display: flex; flex: 0 0 auto; gap: 1.25rem; padding-right: 1.25rem; }
+
+.project-carousel:hover .project-track,
+.project-carousel:focus-within .project-track,
+.projects.is-paused .project-track {
+    animation-play-state: paused;
+}
+
+@keyframes project-drift {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.project-card {
+    flex: 0 0 clamp(270px, 29vw, 370px);
+    height: 385px;
+    border-radius: 1.25rem;
+    background: #f5f4ed;
+    box-shadow: 0 18px 42px rgba(38, 61, 59, 0.14);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.project-card:hover,
+.project-card:focus-within {
+    transform: translateY(-7px);
+    box-shadow: 0 24px 46px rgba(38, 61, 59, 0.22);
+}
+
+.project-card-button {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.35rem;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: #263d3b;
+    cursor: pointer;
+    text-align: left;
+}
+
+.project-card-button:focus-visible,
+.dialog-close:focus-visible,
+.dialog-repo:focus-visible {
+    outline: 3px solid #31685d;
+    outline-offset: 4px;
+}
+
+.project-card-topline {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.75rem;
+    color: #59726d;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.project-card-mark {
+    display: grid;
+    width: 78px;
+    height: 78px;
+    margin: 1.8rem 0 1.25rem;
+    place-items: center;
+    border-radius: 1.2rem;
+    background: #d8e7dd;
+    color: #315d53;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.06em;
+}
+
+.project-card--peach .project-card-mark { background: #f6ddd0; color: #8b5845; }
+.project-card--lavender .project-card-mark { background: #e8e0f1; color: #655579; }
+.project-card--blue .project-card-mark { background: #dce8ef; color: #456477; }
+.project-card--gold .project-card-mark { background: #eee7c9; color: #786c36; }
+
+.project-card-title {
+    color: #263d3b;
+    font-size: 1.55rem;
+    font-weight: 750;
+    line-height: 1.16;
+}
+
+.project-card-summary {
+    margin-top: 0.8rem;
+    color: #5c6d68;
+    font-size: 0.94rem;
+    line-height: 1.55;
+}
+
+.project-card-footer {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(38, 61, 59, 0.14);
+    color: #315d53;
+    font-size: 0.87rem;
+    font-weight: 700;
+}
+
+.carousel-hint {
+    margin: 0;
+    color: #49675f;
+    font-size: 0.86rem;
+    text-align: center;
+}
+
+.carousel-hint span { margin-right: 0.35rem; font-size: 1rem; }
+
+.project-dialog {
+    position: fixed;
+    width: min(680px, calc(100% - 2rem));
+    max-width: none;
+    max-height: min(86vh, 800px);
+    padding: clamp(1.5rem, 5vw, 2.75rem);
+    overflow-y: auto;
+    border: 1px solid rgba(38, 61, 59, 0.12);
+    border-radius: 1.4rem;
+    background: #f8f7f1;
+    color: #263d3b;
+    box-shadow: 0 26px 90px rgba(15, 30, 27, 0.3);
+}
+
+.project-dialog::backdrop { background: rgba(22, 39, 36, 0.68); backdrop-filter: blur(5px); }
+.dialog-close { position: absolute; top: 1rem; right: 1.1rem; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: #e6ebe4; color: #263d3b; font-size: 1.7rem; cursor: pointer; }
+.project-dialog h2 { max-width: 90%; margin: 0; color: #263d3b; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.05; }
+.dialog-description { margin: 1rem 0 1.8rem; color: #526862; font-size: 1.05rem; line-height: 1.65; }
+.project-dialog h3 { margin: 1.5rem 0 0.65rem; color: #315d53; font-size: 1rem; }
+.dialog-highlights { display: grid; gap: 0.65rem; margin: 0; padding-left: 1.25rem; color: #405a54; line-height: 1.5; }
+.dialog-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
+.dialog-bottom h3 { margin-top: 0.8rem; }
+.dialog-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.dialog-tag { padding: 0.4rem 0.7rem; border-radius: 99px; background: #e3ebe3; color: #3c6056; font-size: 0.8rem; font-weight: 650; }
+.dialog-repo { flex: 0 0 auto; padding: 0.75rem 1rem; border-radius: 99px; background: #315d53; color: white !important; font-size: 0.88rem; font-weight: 700; }
+.dialog-repo[hidden] { display: none; }
+
+@media (max-width: 700px) {
+    .projects { min-height: 100vh; padding-top: 7rem; }
+    .projects-heading { margin-bottom: 1.5rem; }
+    .project-set { gap: 0.85rem; padding-right: 0.85rem; }
+    .project-track { animation-duration: 48s; }
+    .project-card { flex-basis: min(82vw, 340px); height: 365px; }
+    .dialog-bottom { align-items: flex-start; flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-track { animation: none; }
+    .project-carousel { overflow-x: auto; }
+}
+
 .contact{
     text-align: center;
     align-content: center;
